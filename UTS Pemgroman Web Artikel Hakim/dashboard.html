@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Hakim Hattabi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="brand"><i class="fas fa-graduation-cap"></i> Hakim Hattabi</a>
+            <div class="nav-links">
+                <a href="articles.html"><i class="fas fa-newspaper"></i> Artikel</a>
+                <a href="tutorial.html"><i class="fas fa-video"></i> Tutorial</a>
+                <div id="userNav">
+                    <span id="userName"></span>
+                    <button onclick="logout()" class="btn btn-danger">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <div class="header-actions">
+                <h1><i class="fas fa-tachometer-alt"></i> Dashboard Admin</h1>
+                <a href="create.html" class="btn btn-success"><i class="fas fa-plus"></i> Tambah Artikel</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="content">
+        <div class="container">
+            <!-- Statistik -->
+            <div class="stats-grid" id="statsGrid"></div>
+            
+            <!-- Tabel Artikel dengan CRUD -->
+            <div class="table-container">
+                <h2>📋 Daftar Artikel</h2>
+                <div id="dashboardArticles"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><i class="fas fa-code"></i> Tugas UTS - Hakim Hattabi (2322105056)</p>
+            <small>&copy; 2026 All Rights Reserved</small>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

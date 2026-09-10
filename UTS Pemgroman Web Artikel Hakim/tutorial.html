@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial - Hakim Hattabi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="brand"><i class="fas fa-graduation-cap"></i> Hakim Hattabi</a>
+            <div class="nav-links">
+                <a href="articles.html"><i class="fas fa-newspaper"></i> Artikel</a>
+                <a href="tutorial.html" class="active"><i class="fas fa-video"></i> Tutorial</a>
+                <div id="authNav">
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    <a href="register.html" class="btn btn-primary">Register</a>
+                </div>
+                <div id="userNav" style="display:none">
+                    <span id="userName"></span>
+                    <a href="dashboard.html" class="btn btn-primary" id="dashboardLink">Dashboard</a>
+                    <button onclick="logout()" class="btn btn-danger">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-video"></i> Tutorial</h1>
+            <p>Pelajari berbagai hal dengan tutorial interaktif</p>
+        </div>
+    </div>
+
+    <section class="content">
+        <div class="container">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Cari tutorial..." onkeyup="searchArticles()">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="article-grid" id="tutorialsList"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><i class="fas fa-code"></i> Tugas UTS - Hakim Hattabi (2322105056)</p>
+            <small>&copy; 2026 All Rights Reserved</small>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

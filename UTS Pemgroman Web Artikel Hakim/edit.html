@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Artikel - Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="brand"><i class="fas fa-graduation-cap"></i> Hakim Hattabi</a>
+            <div class="nav-links">
+                <a href="articles.html"><i class="fas fa-newspaper"></i> Artikel</a>
+                <a href="tutorial.html"><i class="fas fa-video"></i> Tutorial</a>
+                <div id="userNav">
+                    <span id="userName"></span>
+                    <button onclick="logout()" class="btn btn-danger">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-edit"></i> Edit Artikel</h1>
+        </div>
+    </div>
+
+    <section class="content">
+        <div class="container">
+            <div class="form-card">
+                <form id="editForm">
+                    <div id="formError" class="alert alert-danger" style="display:none"></div>
+                    <div id="formSuccess" class="alert alert-success" style="display:none"></div>
+                    
+                    <div class="form-group">
+                        <label>Judul <span class="text-danger">*</span></label>
+                        <input type="text" id="title" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Konten <span class="text-danger">*</span></label>
+                        <textarea id="content" class="form-control" rows="10" required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tipe</label>
+                            <select id="type" class="form-control">
+                                <option value="article">📝 Artikel</option>
+                                <option value="tutorial">🎓 Tutorial</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Kategori</label>
+                            <input type="text" id="category" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Gambar (URL)</label>
+                        <input type="text" id="image" class="form-control">
+                        <div id="currentImage" style="margin-top:10px"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-warning btn-block">
+                        <i class="fas fa-save"></i> Update Artikel
+                    </button>
+                    <a href="dashboard.html" class="btn btn-secondary btn-block">
+                        <i class="fas fa-arrow-left"></i> Kembali ke Dashboard
+                    </a>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><i class="fas fa-code"></i> Tugas UTS - Hakim Hattabi (2322105056)</p>
+            <small>&copy; 2026 All Rights Reserved</small>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

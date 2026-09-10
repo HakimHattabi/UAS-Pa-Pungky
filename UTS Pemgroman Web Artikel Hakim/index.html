@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas UTS - Hakim Hattabi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="brand"><i class="fas fa-graduation-cap"></i> Hakim Hattabi</a>
+            <div class="nav-links">
+                <a href="articles.html"><i class="fas fa-newspaper"></i> Artikel</a>
+                <a href="tutorial.html"><i class="fas fa-video"></i> Tutorial</a>
+                <div id="authNav">
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    <a href="register.html" class="btn btn-primary">Register</a>
+                </div>
+                <div id="userNav" style="display:none">
+                    <span id="userName"></span>
+                    <a href="dashboard.html" class="btn btn-primary" id="dashboardLink">Dashboard</a>
+                    <button onclick="logout()" class="btn btn-danger">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Selamat Datang di Portal Belajar</h1>
+            <p>Temukan artikel dan tutorial pembelajaran berkualitas</p>
+            <div class="hero-buttons">
+                <a href="articles.html" class="btn btn-primary">Lihat Artikel</a>
+                <a href="tutorial.html" class="btn btn-success">Lihat Tutorial</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Kenapa Belajar di Sini?</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Artikel Terkini</h3>
+                    <p>Informasi terbaru tentang teknologi dan pembelajaran</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Tutorial Interaktif</h3>
+                    <p>Belajar dengan panduan langkah demi langkah</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Komunitas Aktif</h3>
+                    <p>Bergabung dengan ribuan pelajar lain</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="latest">
+        <div class="container">
+            <h2 class="section-title">Artikel Terbaru</h2>
+            <div class="article-grid" id="latestArticles"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><i class="fas fa-code"></i> Tugas UTS - Hakim Hattabi (2322105056)</p>
+            <small>&copy; 2026 All Rights Reserved</small>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
