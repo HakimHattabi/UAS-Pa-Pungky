@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Kasir & Gudang</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="spinner"></div>
+            <p>Memuat Aplikasi...</p>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-store"></i>
+                    <div>
+                        <h2>Kasir & Gudang</h2>
+                        <small>Hakim Hattabi - 2322105056</small>
+                    </div>
+                </div>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-page="products">
+                    <i class="fas fa-box"></i>
+                    <span>Produk</span>
+                    <span class="badge-nav" id="product-count">0</span>
+                </button>
+                <button class="nav-btn" data-page="transactions">
+                    <i class="fas fa-warehouse"></i>
+                    <span>Gudang</span>
+                </button>
+                <button class="nav-btn" data-page="sales">
+                    <i class="fas fa-cash-register"></i>
+                    <span>Kasir</span>
+                </button>
+                <button class="nav-btn" data-page="report">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Laporan</span>
+                </button>
+                <button class="nav-btn" onclick="logout()" style="margin-top:10px;border-top:1px solid rgba(255,255,255,0.1);padding-top:15px;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <i class="fas fa-user-circle"></i>
+                    <div>
+                        <strong id="user-name">Hakim Hattabi</strong>
+                        <small id="user-role">Admin</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="breadcrumb">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                
+                <div class="top-bar-right">
+                    <div class="date-time">
+                        <i class="far fa-calendar-alt"></i>
+                        <span id="datetime-display"></span>
+                    </div>
+                    <button class="btn-refresh" onclick="refreshPage()">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="user-name-top">Hakim Hattabi</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Dashboard -->
+                <div id="page-dashboard" class="page active">
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card" style="border-left: 4px solid #4f46e5;">
+                            <div class="stat-icon" style="background: #eef2ff; color: #4f46e5;">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-products">0</h3>
+                                <p>Total Produk</p>
+                            </div>
+                        </div>
+                        <div class="stat-card" style="border-left: 4px solid #22c55e;">
+                            <div class="stat-icon" style="background: #dcfce7; color: #22c55e;">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-transactions">0</h3>
+                                <p>Transaksi Gudang</p>
+                            </div>
+                        </div>
+                        <div class="stat-card" style="border-left: 4px solid #f59e0b;">
+                            <div class="stat-icon" style="background: #fef3c7; color: #f59e0b;">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-sales">0</h3>
+                                <p>Penjualan Hari Ini</p>
+                            </div>
+                        </div>
+                        <div class="stat-card" style="border-left: 4px solid #ef4444;">
+                            <div class="stat-icon" style="background: #fecaca; color: #ef4444;">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-revenue">Rp 0</h3>
+                                <p>Pendapatan Hari Ini</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Grid -->
+                    <div class="dashboard-grid">
+                        <div class="dashboard-chart">
+                            <div class="card-header">
+                                <h3><i class="fas fa-chart-line"></i> Aktivitas Terbaru</h3>
+                            </div>
+                            <div id="recent-activity">
+                                <div class="loading-skeleton">
+                                    <div class="skeleton-item"></div>
+                                    <div class="skeleton-item"></div>
+                                    <div class="skeleton-item"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-actions">
+                            <div class="card-header">
+                                <h3><i class="fas fa-bolt"></i> Aksi Cepat</h3>
+                            </div>
+                            <div class="quick-actions">
+                                <button class="quick-action" onclick="openProductModal()">
+                                    <i class="fas fa-plus-circle"></i>
+                                    <span>Tambah Produk</span>
+                                </button>
+                                <button class="quick-action" onclick="openTransactionModal()">
+                                    <i class="fas fa-arrow-right"></i>
+                                    <span>Transaksi Gudang</span>
+                                </button>
+                                <button class="quick-action" onclick="openSaleModal()">
+                                    <i class="fas fa-cash-register"></i>
+                                    <span>Penjualan Baru</span>
+                                </button>
+                                <button class="quick-action" onclick="switchPage('report')">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span>Lihat Laporan</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Page -->
+                <div id="page-products" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h2><i class="fas fa-box"></i> Manajemen Produk</h2>
+                            <p class="page-subtitle">Kelola data produk, stok, dan harga</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn-primary" onclick="openProductModal()">
+                                <i class="fas fa-plus"></i> Tambah Produk
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-bar">
+                        <div class="filter-group">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="search-product" placeholder="Cari produk..." onkeyup="filterProducts()">
+                        </div>
+                        <select id="filter-category" onchange="filterProducts()">
+                            <option value="">Semua Kategori</option>
+                            <option value="makanan">Makanan</option>
+                            <option value="minuman">Minuman</option>
+                            <option value="snack">Snack</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Kode</th>
+                                        <th>Nama</th>
+                                        <th>Kategori</th>
+                                        <th>Stok</th>
+                                        <th>Harga Beli</th>
+                                        <th>Harga Jual</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="products-body">
+                                    <tr><td colspan="7" class="text-center">Memuat data...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transactions Page -->
+                <div id="page-transactions" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h2><i class="fas fa-warehouse"></i> Transaksi Gudang</h2>
+                            <p class="page-subtitle">Kelola stok masuk dan keluar</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn-primary" onclick="openTransactionModal()">
+                                <i class="fas fa-plus"></i> Transaksi Baru
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Kode</th>
+                                        <th>Tanggal</th>
+                                        <th>Produk</th>
+                                        <th>Tipe</th>
+                                        <th>Jumlah</th>
+                                        <th>Total</th>
+                                        <th>Keterangan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactions-body">
+                                    <tr><td colspan="7" class="text-center">Memuat data...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Page -->
+                <div id="page-sales" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h2><i class="fas fa-cash-register"></i> Kasir / Penjualan</h2>
+                            <p class="page-subtitle">Proses transaksi penjualan</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn-success" onclick="openSaleModal()">
+                                <i class="fas fa-plus"></i> Transaksi Baru
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Invoice</th>
+                                        <th>Tanggal</th>
+                                        <th>Produk</th>
+                                        <th>Jumlah</th>
+                                        <th>Total</th>
+                                        <th>Metode</th>
+                                        <th>Pelanggan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sales-body">
+                                    <tr><td colspan="7" class="text-center">Memuat data...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Report Page -->
+                <div id="page-report" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h2><i class="fas fa-chart-bar"></i> Laporan Penjualan</h2>
+                            <p class="page-subtitle">Lihat laporan harian, bulanan, dan tahunan</p>
+                        </div>
+                    </div>
+
+                    <div class="report-tabs">
+                        <button class="report-tab active" data-tab="daily" onclick="switchReportTab('daily')">
+                            <i class="fas fa-calendar-day"></i> Harian
+                        </button>
+                        <button class="report-tab" data-tab="monthly" onclick="switchReportTab('monthly')">
+                            <i class="fas fa-calendar-alt"></i> Bulanan
+                        </button>
+                        <button class="report-tab" data-tab="yearly" onclick="switchReportTab('yearly')">
+                            <i class="fas fa-calendar"></i> Tahunan
+                        </button>
+                        <button class="report-tab" data-tab="top-products" onclick="switchReportTab('top-products')">
+                            <i class="fas fa-trophy"></i> Produk Terlaris
+                        </button>
+                    </div>
+
+                    <!-- Daily Report -->
+                    <div id="report-daily" class="report-content active">
+                        <div class="report-controls">
+                            <div class="report-input-group">
+                                <i class="fas fa-calendar-day"></i>
+                                <input type="date" id="report-date-daily">
+                            </div>
+                            <button class="btn-primary" onclick="loadDailyReport()">
+                                <i class="fas fa-search"></i> Tampilkan
+                            </button>
+                            <button class="btn-secondary" onclick="window.print()">
+                                <i class="fas fa-print"></i> Cetak
+                            </button>
+                        </div>
+                        <div id="daily-report-content">
+                            <div class="empty-state">
+                                <i class="fas fa-file-alt"></i>
+                                <p>Pilih tanggal untuk melihat laporan harian</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Monthly Report -->
+                    <div id="report-monthly" class="report-content">
+                        <div class="report-controls">
+                            <div class="report-input-group">
+                                <i class="fas fa-calendar-alt"></i>
+                                <select id="report-month">
+                                    <option value="1">Januari</option>
+                                    <option value="2">Februari</option>
+                                    <option value="3">Maret</option>
+                                    <option value="4">April</option>
+                                    <option value="5">Mei</option>
+                                    <option value="6">Juni</option>
+                                    <option value="7">Juli</option>
+                                    <option value="8">Agustus</option>
+                                    <option value="9">September</option>
+                                    <option value="10">Oktober</option>
+                                    <option value="11">November</option>
+                                    <option value="12">Desember</option>
+                                </select>
+                            </div>
+                            <div class="report-input-group">
+                                <i class="fas fa-calendar"></i>
+                                <input type="number" id="report-year-monthly" min="2020" max="2030">
+                            </div>
+                            <button class="btn-primary" onclick="loadMonthlyReport()">
+                                <i class="fas fa-search"></i> Tampilkan
+                            </button>
+                            <button class="btn-secondary" onclick="window.print()">
+                                <i class="fas fa-print"></i> Cetak
+                            </button>
+                        </div>
+                        <div id="monthly-report-content">
+                            <div class="empty-state">
+                                <i class="fas fa-file-alt"></i>
+                                <p>Pilih bulan dan tahun untuk melihat laporan bulanan</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yearly Report -->
+                    <div id="report-yearly" class="report-content">
+                        <div class="report-controls">
+                            <div class="report-input-group">
+                                <i class="fas fa-calendar"></i>
+                                <input type="number" id="report-year" min="2020" max="2030">
+                            </div>
+                            <button class="btn-primary" onclick="loadYearlyReport()">
+                                <i class="fas fa-search"></i> Tampilkan
+                            </button>
+                            <button class="btn-secondary" onclick="window.print()">
+                                <i class="fas fa-print"></i> Cetak
+                            </button>
+                        </div>
+                        <div id="yearly-report-content">
+                            <div class="empty-state">
+                                <i class="fas fa-file-alt"></i>
+                                <p>Pilih tahun untuk melihat laporan tahunan</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Products -->
+                    <div id="report-top-products" class="report-content">
+                        <div class="report-controls">
+                            <div class="report-input-group">
+                                <i class="fas fa-calendar-alt"></i>
+                                <input type="date" id="top-products-start">
+                            </div>
+                            <div class="report-input-group">
+                                <i class="fas fa-calendar-alt"></i>
+                                <input type="date" id="top-products-end">
+                            </div>
+                            <button class="btn-primary" onclick="loadTopProducts()">
+                                <i class="fas fa-search"></i> Tampilkan
+                            </button>
+                        </div>
+                        <div id="top-products-content">
+                            <div class="empty-state">
+                                <i class="fas fa-trophy"></i>
+                                <p>Pilih periode untuk melihat produk terlaris</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="app-footer">
+                <p>&copy; 2024 - Hakim Hattabi (2322105056) | Aplikasi Kasir & Gudang</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Modal Container -->
+    <div id="modal-container"></div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/products.js"></script>
+    <script src="/js/transactions.js"></script>
+    <script src="/js/sales.js"></script>
+    <script src="/js/reports.js"></script>
+</body>
+</html>
